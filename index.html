@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Góc nhỏ của Mari với những vùng đất trong Genshin Impact, hồ sơ game và những cột mốc đáng nhớ.">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Góc nhỏ của Mari</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23f4e0e9'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='28' fill='%23713d5d'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7f2;
+      --card: #fffdf9;
+      --ink: #332730;
+      --muted: #6b5c65;
+      --plum: #713d5d;
+      --plum-dark: #582b46;
+      --rose: #ad6287;
+      --pink: #f4e0e9;
+      --line: #e8ddd9;
+      --radius: 24px;
+      --sans: "Segoe UI", system-ui, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+    #noi-dung:focus { outline: none; }
+
+    .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 2; inset: 8px auto auto 8px; transform: translateY(-160%); background: var(--card); border-radius: 8px; padding: 10px 16px; }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: bold 26px/1 var(--serif); }
+    .brand-mark { display: grid; place-items: center; width: 37px; height: 37px; padding-bottom: 2px; border-radius: 11px; background: var(--pink); color: var(--plum); font: 25px/1 "Segoe UI Symbol", serif; }
+    .site-header nav { display: flex; align-items: center; gap: 27px; font-size: 14px; font-weight: 650; color: var(--muted); }
+    .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .site-header nav a:hover, .site-footer a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 5px; }
+
+    .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 407px; overflow: hidden; background: #f6e7ee; border: 1px solid #ead7e2; border-radius: 30px; }
+    .hero-scene { position: absolute; z-index: -1; inset: 0 0 0 34%; }
+    .hero-scene img { object-position: 58% 0; }
+    .hero-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #f6e7ee 0%, rgb(246 231 238 / 96%) 5%, rgb(246 231 238 / 75%) 14%, transparent 43%); }
+    .hero-copy { padding: 45px 0 49px 58px; width: 47%; }
+    .greeting { color: var(--plum); font-size: 17px; font-weight: 650; }
+    .hero h1 { margin: 4px 0 13px; font: bold clamp(78px, 10vw, 126px)/.9 var(--serif); letter-spacing: -.069em; }
+    .intro { max-width: 29ch; color: #564450; font-size: 17px; line-height: 1.65; }
+    .primary { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 46px; padding: 10px 18px; border: 1px solid transparent; border-radius: 100px; background: var(--plum); color: #fff; font-size: 14px; font-weight: 700; }
+    .primary:hover { background: var(--plum-dark); }
+    .hero .primary { margin-top: 23px; }
+    .hero .primary span { font-size: 18px; line-height: 1; }
+
+    .favorite, .board { margin-top: 42px; scroll-margin-top: 24px; }
+    main h2 { font: bold clamp(31px, 4vw, 42px)/1.12 var(--serif); letter-spacing: -.045em; }
+    .feature { position: relative; display: grid; align-items: center; min-height: 255px; margin-top: 20px; overflow: hidden; border: 1px solid #d9e5db; border-radius: var(--radius); background: #f2f8ef; }
+    .regions { --edge: 14px; --overlap: 19%; position: absolute; inset: 0 0 0 42%; background: #cceaea; }
+    .city { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .city:focus-visible { outline-offset: -5px; }
+    .city img { position: absolute; inset: 0; object-position: 77% 25%; opacity: 0; transition: opacity .65s ease; }
+    .city .current { opacity: 1; }
+    .city::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #f2f8ef, rgb(242 248 239 / 96%) 7%, transparent 39%); }
+    .place { position: absolute; z-index: 1; bottom: var(--edge); right: var(--edge); padding: 4px 12px; border-radius: 100px; color: #164845; background: #fffff4ed; font-weight: 650; font-size: 14px; }
+    .region-controls { position: absolute; top: 50%; left: calc(var(--overlap, 0%) + var(--edge)); right: var(--edge); transform: translateY(-50%); z-index: 1; display: flex; justify-content: space-between; pointer-events: none; }
+    .region-controls button { pointer-events: auto; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; color: #164845; background: #fffff4e8; box-shadow: 0 2px 8px #183b4236; }
+    .region-controls button:hover { background: white; }
+    [data-step]::before { content: ""; width: 9px; height: 9px; border-top: 2px solid; border-right: 2px solid; transform: translateX(-2px) rotate(45deg); }
+    [data-step="-1"]::before { transform: translateX(2px) rotate(-135deg); }
+    .feature-info { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 22px; align-items: center; width: 53%; padding: 26px 0 26px 30px; }
+    .poster { width: 100%; grid-row: span 2; aspect-ratio: 110/147; background: url("images/genshin.png") center / cover; border-radius: 11px; box-shadow: 0 6px 15px #21393626; }
+    .identity h3 { font: bold clamp(28px, 3vw, 34px)/1.16 var(--serif); letter-spacing: -.035em; }
+    .identity p { max-width: 33ch; margin-top: 6px; color: #45584f; line-height: 1.5; }
+    .uid-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin: 4px 0 9px; font-size: 14px; color: #315550; }
+    .uid-row strong { letter-spacing: .045em; font-variant-numeric: tabular-nums; user-select: all; }
+    .uid-row button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: inherit; }
+    .uid-row button:hover, #edit-tags:hover { background: #d8eae2; }
+    .uid-row button span, .uid-row button span::after { width: 12px; height: 14px; border: 1.6px solid currentColor; border-radius: 3px; }
+    .uid-row button span { position: relative; transform: translate(2px, 2px); }
+    .uid-row button span::after { content: ""; position: absolute; top: -5px; left: -5px; border-bottom-color: transparent; border-right-color: transparent; }
+    .uid-row [role="status"] { font-size: 13px; }
+    .tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    #tags { display: contents; list-style: none; }
+    #tags li, #edit-tags { padding: 5px 10px; font-size: 12px; line-height: 1.5; color: #264f48; border-radius: 9px; background: #deede4; overflow-wrap: anywhere; }
+    #edit-tags { border: 1px dashed #7c9e93; padding-block: 4px; background: transparent; }
+    dialog { width: min(480px, 92vw); background: var(--card); color: var(--ink); border: none; border-radius: 20px; padding: 22px; }
+    dialog::backdrop { background: rgb(31 23 36 / 67%); }
+    dialog h2 { font: bold 24px/1.25 var(--serif); }
+    #preview { width: fit-content; max-width: 94vw; padding: 14px; }
+    #preview form { display: flex; align-items: center; gap: 7px; margin: 0 0 12px 5px; }
+    #preview-heading { margin-right: auto; }
+    #preview form button, #cancel-tags { border: 0; background: var(--pink); color: var(--plum); border-radius: 24px; }
+    #preview form button { display: grid; place-items: center; font: 24px/1 var(--sans); width: 40px; height: 40px; flex: none; }
+    #preview form button:hover { background: #ebcfdd; }
+    .preview-landscape { position: relative; --edge: clamp(6px, 1.4vw, 20px); }
+    #preview-image img { width: min(94vw - 28px, 164vh, 1540px); height: auto; max-height: calc(92dvh - 84px); object-fit: contain; border-radius: 10px; }
+    #tag-editor label { display: block; margin: 16px 0 6px; }
+    #tag-text { display: block; width: 100%; padding: 10px; border: 1px solid #b7a5b0; border-radius: 10px; color: inherit; font: inherit; resize: vertical; }
+    .actions { display: flex; justify-content: end; margin-top: 16px; gap: 10px; }
+    #cancel-tags { min-width: 75px; }
+    .board { min-height: 375px; }
+    .board-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 21px; }
+    .tabs { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 100px; background: #f1eae7; }
+    .tabs button { min-height: 38px; padding: 7px 15px; border: 0; border-radius: 100px; background: transparent; color: #65545f; white-space: nowrap; font-size: 13px; font-weight: 700; }
+    .tabs button:hover { color: var(--plum); }
+    .tabs [aria-selected="true"] { background: var(--card); color: var(--plum); box-shadow: 0 1px 3px #5d394018; }
+    [role="tabpanel"] { scroll-margin-top: 85px; }
+    .game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 21px; }
+    .game-card, .panel-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .game-card { overflow: hidden; min-height: 303px; }
+    .game-cover { position: relative; height: 159px; background: #d8dfd1; }
+    .game-cover.waves { background: #dbe4f2; }
+    .game-cover img { object-position: 55% 50%; }
+    .player { display: flex; align-items: center; gap: 13px; }
+    .avatar { flex: 0 0 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 2px var(--line); }
+    .genshin-profile .game-cover { overflow: hidden; }
+    .genshin-profile .game-cover::before { content: ""; position: absolute; left: 30%; transform: translateX(-30%); width: max(100%, 520px); height: 100%; background: url("images/genshin-banner.png") top center / 100% auto no-repeat; }
+    .genshin-profile .avatar { background: url("images/mirai.png") center / cover; }
+    .petit-profile .avatar { background: url("images/petit-avatar.png") center / cover; }
+    .game-body .uid-row { margin-bottom: 0; }
+    .uid-row + .stats { margin-top: 4px; }
+    .server { position: absolute; top: 13px; left: 15px; display: inline-block; padding: 5px 10px; border: 1px solid #fff7; border-radius: 20px; background: #fffdf3ed; color: #414032; font-size: 12px; font-weight: 700; }
+    .waves .server { background: #f5f8ffed; color: #374462; }
+    .game-body { padding: 20px 23px; }
+    .game-body h3, .panel-card h3 { font: bold 25px/1.18 var(--serif); letter-spacing: -.02em; }
+    .panel-card h3 { font-family: "Times New Roman", serif; }
+    .handle { margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    .stats dt, .extra-stats dt { color: var(--muted); font-size: 13px; }
+    .stats dd { font: bold 25px/1.2 var(--serif); }
+    details { margin-top: 13px; }
+    details h4 { margin: 15px 0 0; font-size: 14px; }
+    summary { width: fit-content; padding: 6px 0 2px; color: var(--plum); cursor: pointer; font-size: 14px; font-weight: 700; }
+    .extra-stats { display: grid; gap: 8px; margin-top: 10px; padding: 13px 14px; border-radius: 12px; background: var(--paper); }
+    .extra-stats > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .extra-stats dd { color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+    .panel-card { max-width: 640px; min-height: 225px; padding: 25px; }
+    .panel-description { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .timeline { list-style: none; padding: 0 0 0 17px; margin: 25px 0 0; border-left: 2px solid var(--pink); }
+    .timeline li { position: relative; display: grid; gap: 3px; }
+    .timeline li::before { content: ""; position: absolute; top: 7px; left: -24px; width: 12px; height: 12px; border: 2px solid var(--card); border-radius: 50%; background: var(--rose); }
+    .timeline time, .timeline span { color: var(--muted); font-size: 14px; }
+
+    .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 15px; margin-top: 39px; padding: 20px 0 27px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .site-footer a { font-weight: 650; }
+
+    @media (max-width: 1010px) {
+      .feature-info { grid-template-columns: 94px minmax(0, 1fr); column-gap: 16px; padding-left: 21px; width: 54%; }
+      .poster { grid-row: auto; }
+      .tag-row { grid-column: 1/-1; margin-top: 10px; }
+      .regions { left: 46%; --overlap: 15%; }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 36px); }
+      .site-header { min-height: 67px; }
+      .hero { min-height: 360px; border-radius: 24px; }
+      .hero-copy { width: 52%; padding-left: 28px; }
+      .hero-scene { left: 31%; }
+      .favorite, .board { margin-top: 34px; }
+      .feature { display: flex; flex-direction: column; align-items: stretch; margin-top: 14px; }
+      .regions { --edge: 10px; --overlap: 0%; position: relative; inset: auto; aspect-ratio: 2.4; min-height: 162px; }
+      .city::after { display: none; }
+      .place { font-size: 13px; padding-inline: 11px; }
+      .feature-info { width: auto; padding: 20px; }
+      .identity p { max-width: none; }
+      .game-grid { gap: 14px; }
+      .game-body { padding: 17px; }
+    }
+
+    @media (max-width: 550px) {
+      .site-header nav { gap: 11px; font-size: 13px; }
+      .brand { font-size: 22px; gap: 7px; }
+      .brand-mark { width: 31px; height: 31px; font-size: 22px; }
+      .hero { display: flex; flex-direction: column-reverse; align-items: stretch; }
+      .hero-copy { width: auto; padding: 24px 23px 17px; }
+      .hero h1 { font-size: 74px; }
+      .greeting { font-size: 15px; }
+      .intro { max-width: 34ch; font-size: 16px; }
+      .hero .primary { margin-top: 15px; }
+      .hero-scene { position: relative; inset: auto; height: clamp(160px, 59vw, 260px); }
+      .hero-scene img { object-position: 60% 44%; }
+      .hero-scene::after { background: linear-gradient(180deg, #f6e7ee 0%, transparent 22%); }
+      .feature-info { padding: 16px; grid-template-columns: 25% minmax(0, 1fr); gap: 10px 14px; }
+      .identity h3 { font-size: 24px; }
+      .identity p { font-size: 14px; }
+      .uid-row { margin-bottom: 0; gap: 2px; }
+      .tag-row { margin: 0; }
+      .board-heading { flex-direction: column; align-items: flex-start; gap: 13px; margin-bottom: 14px; }
+      .tabs { max-width: 100%; }
+      .tabs button { padding-inline: 11px; }
+      .game-grid { grid-template-columns: 1fr; }
+      .game-card { min-height: 0; }
+      .game-cover { height: 147px; }
+      .panel-card { padding: 19px; }
+      #preview-heading { font-size: 20px; }
+      #preview button { width: 35px; height: 35px; }
+    }
+
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 24px); }
+      .site-header { gap: 8px; }
+      .site-header nav { font-size: 12px; gap: 9px; }
+      .brand-mark { display: none; }
+      .identity h3 { font-size: 22px; }
+      .feature-info { padding: 13px; gap: 9px 11px; }
+      .tabs button { padding-inline: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .city img { transition: none; }
+    }
+  </style>
+</head>
+<body id="trang-chu">
+  <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#trang-chu"><span class="brand-mark" aria-hidden="true">✿</span> Mari</a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#yeu-thich">Yêu thích</a>
+      <a href="#ho-so">Hồ sơ game</a>
+    </nav>
+  </header>
+
+  <main id="noi-dung" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-scene">
+        <img src="images/garden.jpg" alt="Tranh pixel một cối xay gió giữa khu vườn hoa lúc hoàng hôn" fetchpriority="high">
+      </div>
+      <div class="hero-copy">
+        <p class="greeting">Chào bạn, mình là</p>
+        <h1 id="page-title">Mari</h1>
+        <p class="intro">Một góc nhỏ để lưu những game mình chơi và những cột mốc mình muốn nhớ.</p>
+        <a class="primary" href="#yeu-thich">Khám phá hồ sơ <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="yeu-thich" class="favorite" aria-labelledby="favorite-title">
+      <h2 id="favorite-title">Trò chơi ưa thích</h2>
+      <article class="feature">
+        <div class="regions" role="group" aria-label="Phong cảnh Genshin Impact">
+          <button type="button" class="city" aria-label="Xem toàn cảnh Mondstadt" aria-haspopup="dialog">
+            <img class="current" data-region="Mondstadt" src="images/mondstadt.jpg" alt="Thành Mondstadt bên hồ với cối xay gió, nhà thờ và tượng Phong Thần">
+            <img data-region="Liyue" src="images/liyue.jpg" alt="Thuyền buồm và những mái ngói cong của cảng Liyue lúc hoàng hôn">
+            <img data-region="Inazuma" src="images/inazuma.jpg" alt="Thành Inazuma giữa hoa anh đào và biển tím">
+            <img data-region="Sumeru" src="images/sumeru.jpg" alt="Thành Sumeru và những mái vòm nép trong tán cây khổng lồ">
+            <img data-region="Fontaine" src="images/fontaine.jpg" alt="Những tháp cao, đường thủy và thác nước ở Fontaine">
+            <img data-region="Natlan" src="images/natlan.jpg" alt="Đấu trường và hẻm núi đá đỏ dưới chân núi lửa ở Natlan">
+            <img data-region="Nod-Krai" src="images/nod-krai.jpg" alt="Thị trấn cảng ở Nod-Krai dưới ánh trăng">
+            <img data-region="Snezhnaya" src="images/snezhnaya.jpg" alt="Đoàn tàu băng qua rừng tuyết bên thành phố Snezhnaya">
+            <span class="place" id="region-name">Mondstadt</span>
+          </button>
+          <div class="region-controls">
+            <button type="button" data-step="-1" aria-label="Vùng trước" title="Vùng trước"></button>
+            <button type="button" data-step="1" aria-label="Vùng sau" title="Vùng sau"></button>
+          </div>
+        </div>
+        <div class="feature-info">
+          <div class="poster" aria-hidden="true"></div>
+          <div class="identity">
+            <h3>Genshin Impact</h3>
+            <p>Gacha không hồi kết, tìm lại người anh em thất lạc.</p>
+            <div class="uid-row">
+              <span>UID <strong id="uid">851534926</strong></span>
+              <button type="button" id="copy-uid" aria-label="Sao chép UID Genshin Impact" title="Sao chép UID"><span aria-hidden="true"></span></button>
+              <span id="copy-result" role="status"></span>
+            </div>
+          </div>
+          <div class="tag-row">
+            <ul id="tags" aria-label="Nhãn Genshin Impact">
+              <li>Mê đắm nó</li>
+              <li>Trung Cấp</li>
+              <li>Đang tìm kiếm mẹo</li>
+            </ul>
+            <button id="edit-tags" type="button" aria-label="Thêm hoặc sửa nhãn" title="Thêm hoặc sửa nhãn">+ Nhãn</button>
+            <span id="tag-result" role="status"></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="board" id="goc-game" aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title">Góc chơi game</h2>
+        <div class="tabs" role="tablist" aria-label="Góc chơi game">
+          <button type="button" id="tab-ho-so" role="tab" aria-selected="true" aria-controls="ho-so">Hồ sơ game</button>
+          <button type="button" id="tab-hoat-dong" role="tab" aria-selected="false" aria-controls="hoat-dong" tabindex="-1">Hoạt động</button>
+        </div>
+      </div>
+
+      <div class="game-grid" id="ho-so" role="tabpanel" aria-labelledby="tab-ho-so">
+        <article class="game-card genshin-profile">
+          <div class="game-cover">
+            <span class="server">Máy chủ Asia</span>
+          </div>
+          <div class="game-body">
+            <div class="player">
+              <span class="avatar" aria-hidden="true"></span>
+              <div>
+                <h3>Genshin Impact</h3>
+                <p class="handle">Mirai · Cấp 60</p>
+              </div>
+            </div>
+            <div class="uid-row">
+              <span>UID <strong>851534926</strong></span>
+              <button type="button" aria-label="Sao chép UID Genshin Impact" title="Sao chép UID"><span aria-hidden="true"></span></button>
+              <span role="status"></span>
+            </div>
+            <dl class="stats">
+              <div><dt>Ngày hoạt động</dt><dd>1300</dd></div>
+              <div><dt>Thành tựu</dt><dd>1407</dd></div>
+              <div><dt>Nhân vật</dt><dd>84</dd></div>
+            </dl>
+            <details>
+              <summary>Xem thêm chỉ số</summary>
+              <h4>Nhân vật và thử thách</h4>
+              <dl class="extra-stats">
+                <div><dt>Nhân vật đạt mức yêu thích tối đa</dt><dd>56</dd></div>
+                <div><dt>La Hoàn Thâm Cảnh</dt><dd>12-3</dd></div>
+                <div><dt>Nhà Hát Giả Tưởng</dt><dd>Act 10 Arcana 2</dd></div>
+                <div><dt>Stygian Onslaught</dt><dd>–</dd></div>
+              </dl>
+              <h4>Khám phá</h4>
+              <dl class="extra-stats">
+                <div><dt>Điểm dịch chuyển đã mở</dt><dd>878</dd></div>
+                <div><dt>Bí cảnh đã mở</dt><dd>73</dd></div>
+              </dl>
+              <h4>Thần Đồng đã thu thập</h4>
+              <dl class="extra-stats">
+                <div><dt>Phong Thần Đồng</dt><dd>66</dd></div>
+                <div><dt>Nham Thần Đồng</dt><dd>131</dd></div>
+                <div><dt>Lôi Thần Đồng</dt><dd>181</dd></div>
+                <div><dt>Thảo Thần Đồng</dt><dd>150</dd></div>
+                <div><dt>Thủy Thần Đồng</dt><dd>271</dd></div>
+                <div><dt>Hỏa Thần Đồng</dt><dd>271</dd></div>
+                <div><dt>Nguyệt Thần Đồng</dt><dd>270</dd></div>
+                <div><dt>Băng Thần Đồng</dt><dd>230</dd></div>
+              </dl>
+              <h4>Rương đã mở</h4>
+              <dl class="extra-stats">
+                <div><dt>Rương Hiếm</dt><dd>304</dd></div>
+                <div><dt>Rương Quý Giá</dt><dd>752</dd></div>
+                <div><dt>Rương Tinh Xảo</dt><dd>2242</dd></div>
+                <div><dt>Rương Thường</dt><dd>2132</dd></div>
+                <div><dt>Rương Kỳ Dị</dt><dd>281</dd></div>
+              </dl>
+            </details>
+          </div>
+        </article>
+
+        <article class="game-card petit-profile">
+          <div class="game-cover">
+            <img src="images/petit-planet.jpg" alt="" decoding="async">
+            <span class="server">Taffeh Galaxy</span>
+          </div>
+          <div class="game-body">
+            <div class="player">
+              <span class="avatar" aria-hidden="true"></span>
+              <div>
+                <h3>Petit Planet</h3>
+                <p class="handle">Mirai · Amphoreus★</p>
+              </div>
+            </div>
+            <div class="uid-row">
+              <span>UID <strong>800025386</strong></span>
+              <button type="button" aria-label="Sao chép UID Petit Planet" title="Sao chép UID"><span aria-hidden="true"></span></button>
+              <span role="status"></span>
+            </div>
+            <dl class="stats">
+              <div><dt>Ngày trên hành tinh</dt><dd>11</dd></div>
+              <div><dt>Cấp Luca Arbor</dt><dd>24</dd></div>
+              <div><dt>Điểm nhà</dt><dd>451</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-cover endfield">
+            <img src="images/endfield.jpg" alt="" decoding="async">
+            <span class="server">Máy chủ Asia</span>
+          </div>
+          <div class="game-body">
+            <h3>Arknights: Endfield</h3>
+            <p class="handle">YuiMari</p>
+            <dl class="stats">
+              <div><dt>Cấp độ chỉ huy</dt><dd>25</dd></div>
+              <div><dt>Operators</dt><dd>18</dd></div>
+              <div><dt>Path of Glory</dt><dd>13</dd></div>
+            </dl>
+            <details>
+              <summary>Xem thêm chỉ số</summary>
+              <dl class="extra-stats">
+                <div><dt>Ngày thức tỉnh</dt><dd><time datetime="2026-01-26">26/01/2026</time></dd></div>
+                <div><dt>Phát triển Valley IV</dt><dd>5</dd></div>
+                <div><dt>Phát triển Wuling</dt><dd>0</dd></div>
+              </dl>
+            </details>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-cover waves">
+            <img src="images/waves.jpg" alt="" decoding="async">
+            <span class="server">Máy chủ SEA</span>
+          </div>
+          <div class="game-body">
+            <h3>Wuthering Waves</h3>
+            <p class="handle">úi</p>
+            <dl class="stats">
+              <div><dt>Union Level</dt><dd>40</dd></div>
+              <div><dt>Resonators</dt><dd>15</dd></div>
+              <div><dt>Thành tựu</dt><dd>112</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <div id="hoat-dong" role="tabpanel" aria-labelledby="tab-hoat-dong" tabindex="0" hidden>
+        <div class="panel-card">
+          <h3>Cột mốc trong game</h3>
+          <ol class="timeline">
+            <li>
+              <time datetime="2026-01-26">26/01/2026</time>
+              <strong>Ngày thức tỉnh</strong>
+              <span>Arknights: Endfield</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="preview" aria-labelledby="preview-heading">
+    <form method="dialog">
+      <h2 id="preview-heading" aria-live="polite"></h2>
+      <button type="submit" aria-label="Đóng ảnh" autofocus>×</button>
+    </form>
+    <div class="preview-landscape">
+      <div id="preview-image"></div>
+      <div class="region-controls">
+        <button type="button" data-step="-1" aria-label="Vùng trước"></button>
+        <button type="button" data-step="1" aria-label="Vùng sau"></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="tag-editor" aria-labelledby="editor-title">
+    <form id="tag-form">
+      <h2 id="editor-title">Nhãn Genshin Impact</h2>
+      <label for="tag-text">Mỗi dòng một nhãn</label>
+      <textarea id="tag-text" rows="5" maxlength="240" autofocus></textarea>
+      <p class="panel-description">Nhãn được lưu trong trình duyệt này.</p>
+      <div class="actions">
+        <button type="button" id="cancel-tags">Hủy</button>
+        <button type="submit" class="primary">Lưu nhãn</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer wrap">
+    <span>Góc nhỏ của Mari</span>
+    <a href="#trang-chu">Về đầu trang <span aria-hidden="true">↑</span></a>
+  </footer>
+  <script>
+    const gallery = document.querySelector('.regions');
+    const city = gallery.querySelector('.city');
+    const landscapes = city.querySelectorAll('img');
+    const regionName = document.getElementById('region-name');
+    const preview = document.getElementById('preview');
+    const tagEditor = document.getElementById('tag-editor');
+    let currentRegion = 0;
+    let inView = false;
+    let timer;
+
+    function scheduleRotation() {
+      clearTimeout(timer);
+      if (inView && !document.hidden && !preview.open && !tagEditor.open) {
+        timer = setTimeout(() => changeRegion(1), 5000);
+      }
+    }
+
+    function updatePreview() {
+      const landscape = landscapes[currentRegion];
+      document.getElementById('preview-heading').textContent = landscape.dataset.region;
+      document.getElementById('preview-image').replaceChildren(landscape.cloneNode());
+    }
+
+    function changeRegion(step) {
+      landscapes[currentRegion].classList.remove('current');
+      currentRegion = (currentRegion + step + landscapes.length) % landscapes.length;
+      const landscape = landscapes[currentRegion];
+      landscape.classList.add('current');
+      regionName.textContent = landscape.dataset.region;
+      city.setAttribute('aria-label', 'Xem toàn cảnh ' + landscape.dataset.region);
+      if (preview.open) updatePreview();
+      scheduleRotation();
+    }
+
+    for (const button of document.querySelectorAll('[data-step]')) {
+      button.addEventListener('click', () => changeRegion(Number(button.dataset.step)));
+    }
+    for (const container of [gallery, preview]) {
+      container.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        changeRegion(event.key === 'ArrowRight' ? 1 : -1);
+      });
+    }
+    city.addEventListener('click', () => {
+      updatePreview();
+      preview.showModal();
+      scheduleRotation();
+    });
+    preview.addEventListener('close', scheduleRotation);
+    tagEditor.addEventListener('close', scheduleRotation);
+    document.addEventListener('visibilitychange', scheduleRotation);
+    const galleryObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      scheduleRotation();
+    });
+    galleryObserver.observe(gallery);
+
+    for (const row of document.querySelectorAll('.uid-row')) {
+      const uid = row.querySelector('strong');
+      const copyResult = row.querySelector('[role="status"]');
+      let clearResult;
+      row.querySelector('button').addEventListener('click', async () => {
+        clearTimeout(clearResult);
+        try {
+          await navigator.clipboard.writeText(uid.textContent);
+          copyResult.textContent = 'Đã sao chép';
+        } catch {
+          window.getSelection().selectAllChildren(uid);
+          copyResult.textContent = 'Hãy sao chép mã đã chọn.';
+        }
+        clearResult = setTimeout(() => { copyResult.textContent = ''; }, 4000);
+      });
+    }
+
+    const tagKey = 'mari-genshin-tags-v1';
+    const tagList = document.getElementById('tags');
+    const tagText = document.getElementById('tag-text');
+    const tagResult = document.getElementById('tag-result');
+
+    function renderTags(tags) {
+      tagList.replaceChildren(...tags.map((tag) => {
+        const item = document.createElement('li');
+        item.textContent = tag;
+        return item;
+      }));
+    }
+
+    try {
+      const savedTags = JSON.parse(localStorage.getItem(tagKey));
+      if (Array.isArray(savedTags) && savedTags.every((tag) => typeof tag === 'string')) renderTags(savedTags);
+    } catch {
+      tagResult.textContent = 'Không đọc được nhãn đã lưu.';
+    }
+
+    document.getElementById('edit-tags').addEventListener('click', () => {
+      tagText.value = Array.from(tagList.children, (item) => item.textContent).join('\n');
+      tagEditor.showModal();
+      scheduleRotation();
+    });
+    document.getElementById('cancel-tags').addEventListener('click', () => tagEditor.close());
+    document.getElementById('tag-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const tags = [...new Set(tagText.value.split('\n').map((tag) => tag.trim()).filter(Boolean))];
+      renderTags(tags);
+      try {
+        localStorage.setItem(tagKey, JSON.stringify(tags));
+        tagResult.textContent = '';
+      } catch {
+        tagResult.textContent = 'Nhãn chỉ được lưu trong phiên này.';
+      }
+      tagEditor.close();
+    });
+
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function selectTab(tab) {
+      for (const candidate of tabs) {
+        const selected = candidate === tab;
+        candidate.setAttribute('aria-selected', String(selected));
+        candidate.tabIndex = selected ? 0 : -1;
+        document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
+      }
+    }
+
+    function tabForHash(hash) {
+      return tabs.find((tab) => `#${tab.getAttribute('aria-controls')}` === hash);
+    }
+
+    function selectFromAddress() {
+      selectTab(tabForHash(location.hash) || tabs[0]);
+    }
+
+    function activateTab(tab) {
+      selectTab(tab);
+      history.replaceState(null, '', `#${tab.getAttribute('aria-controls')}`);
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const destinations = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        const destination = tabs[destinations[event.key]];
+        activateTab(destination);
+        destination.focus({ preventScroll: true });
+      });
+    }
+
+    for (const link of document.querySelectorAll('a[href^="#"]')) {
+      const tab = tabForHash(link.hash);
+      if (tab) link.addEventListener('click', () => selectTab(tab));
+    }
+
+    window.addEventListener('hashchange', selectFromAddress);
+    const initialTab = tabForHash(location.hash);
+    if (initialTab) selectTab(initialTab);
+  </script>
+</body>
+</html>
+
